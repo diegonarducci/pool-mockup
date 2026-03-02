@@ -1,0 +1,2293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AquaGest — Frames (Tailwind)</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Só pra deixar a troca de frames mais agradável */
+    .frame { display: none; }
+    .frame.active { display: block; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <!-- Top switcher (dev only) -->
+  <div class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="mx-auto max-w-[1400px] px-6 py-3 flex flex-wrap gap-2 items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-blue-600 text-white grid place-items-center font-semibold">A</div>
+        <div>
+          <div class="font-semibold leading-tight">AquaGest</div>
+          <div class="text-xs text-slate-500 -mt-0.5">Frames (Tailwind)</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-dashboard">01 Dashboard</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-agenda">02 Agenda</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-clientes">03 Clientes</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-cliente-detalhe">04 Cliente Detalhe</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-atendimento-desktop">05 Atendimento Desktop</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-atendimento-mobile">06 Atendimento Mobile</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-resumo-whatsapp">07 Resumo + WhatsApp</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-produtos">08 Produtos</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-vendas">09 Vendas</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-financeiro">10 Financeiro</button>
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm hover:bg-slate-50" data-show="frame-configuracoes">11 Configurações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FRAME 01 — DASHBOARD (Desktop) ============ -->
+  <section id="frame-dashboard" class="frame active">
+    <div class="mx-auto max-w-[1400px] px-6 py-8">
+      <div class="flex gap-6">
+        <!-- Sidebar -->
+        <aside class="w-[260px] shrink-0">
+          <div class="h-[900px] rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div class="px-5 pt-6 pb-4">
+              <div class="text-2xl font-semibold text-blue-600 leading-tight">AquaGest</div>
+              <div class="text-sm text-slate-500">Gestão de Piscinas</div>
+            </div>
+
+            <nav class="px-3 py-2 space-y-1">
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 font-medium" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-blue-100 grid place-items-center">🏠</span>
+                Dashboard
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📅</span>
+                Agenda
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">👥</span>
+                Clientes
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🧾</span>
+                Atendimentos
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📦</span>
+                Produtos
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🛒</span>
+                Vendas
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">💳</span>
+                Financeiro
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">⚙️</span>
+                Configurações
+              </a>
+            </nav>
+
+            <div class="mt-4 border-t border-slate-200 px-5 py-4 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 grid place-items-center">🙂</div>
+              <div>
+                <div class="font-medium leading-tight">João Almeida</div>
+                <div class="text-xs text-slate-500">Piscineiro</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1">
+          <!-- Header -->
+          <div class="flex items-center justify-between">
+            <h1 class="text-3xl font-semibold tracking-tight">Dashboard</h1>
+
+            <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+              <button class="px-4 py-2 text-sm rounded-lg bg-blue-600 text-white">Hoje</button>
+              <button class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Semana</button>
+              <button class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Mês</button>
+            </div>
+          </div>
+
+          <!-- KPI cards -->
+          <div class="mt-6 grid grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">📅 Trabalhos hoje</div>
+              <div class="mt-2 text-4xl font-semibold">3</div>
+              <div class="mt-1 text-sm text-slate-500">2 em andamento</div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">⏳ Pendências</div>
+              <div class="mt-2 text-4xl font-semibold">1</div>
+              <div class="mt-1 text-sm text-slate-500">1 atrasada</div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">💰 Mensalidades pendentes</div>
+              <div class="mt-2 text-4xl font-semibold">R$ 2.450</div>
+              <div class="mt-1 text-sm text-slate-500">5 clientes pendentes</div>
+            </div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">📦 Estoque baixo</div>
+              <div class="mt-2 text-4xl font-semibold">2</div>
+              <div class="mt-1 text-sm text-slate-500">Cloro, Algicida</div>
+            </div>
+          </div>
+
+          <!-- Content row -->
+          <div class="mt-6 grid grid-cols-12 gap-4">
+            <!-- Próximos trabalhos -->
+            <section class="col-span-8 rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold">Próximos Trabalhos</h2>
+                <button class="text-sm text-blue-700 hover:underline">Ver todos</button>
+              </div>
+
+              <div class="mt-4 space-y-3">
+                <!-- Item -->
+                <div class="flex items-center gap-4 rounded-xl border border-slate-200 p-4">
+                  <div class="w-16 text-center">
+                    <div class="text-2xl font-semibold">02</div>
+                    <div class="text-xs text-slate-500">MAR</div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="font-medium">Carlos Silva</div>
+                    <div class="text-sm text-slate-500">Casa Praia • Piscina 1</div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">
+                    Em andamento
+                  </span>
+                  <button class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    Iniciar
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-4 rounded-xl border border-slate-200 p-4">
+                  <div class="w-16 text-center">
+                    <div class="text-2xl font-semibold">02</div>
+                    <div class="text-xs text-slate-500">MAR</div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="font-medium">Ana Souza</div>
+                    <div class="text-sm text-slate-500">Chácara Oliveira • Piscina 1</div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-rose-50 text-rose-700 px-3 py-1 text-xs font-medium border border-rose-100">
+                    Atrasada
+                  </span>
+                  <button class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    Iniciar
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-4 rounded-xl border border-slate-200 p-4">
+                  <div class="w-16 text-center">
+                    <div class="text-2xl font-semibold">03</div>
+                    <div class="text-xs text-slate-500">MAR</div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="font-medium">Eduardo Lima</div>
+                    <div class="text-sm text-slate-500">Sítio Horizonte • Piscina 2</div>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-medium border border-blue-100">
+                    Agendada
+                  </span>
+                  <button class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    Iniciar
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right column -->
+            <aside class="col-span-4 space-y-4">
+              <section class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+                <h2 class="text-lg font-semibold">Resumo do mês</h2>
+                <div class="mt-4 space-y-2 text-sm">
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Recebido</span>
+                    <span class="font-medium">R$ 5.200</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Pendente</span>
+                    <span class="font-medium">R$ 2.450</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+                <h2 class="text-lg font-semibold">Clientes recentes</h2>
+                <div class="mt-4 divide-y divide-slate-200">
+                  <div class="py-3 flex justify-between">
+                    <span class="font-medium">Paula Mendes</span>
+                    <span class="text-sm text-slate-500">Ontem</span>
+                  </div>
+                  <div class="py-3 flex justify-between">
+                    <span class="font-medium">Ricardo Santos</span>
+                    <span class="text-sm text-slate-500">01 Mar</span>
+                  </div>
+                  <div class="py-3 flex justify-between">
+                    <span class="font-medium">Fernanda Costa</span>
+                    <span class="text-sm text-slate-500">25 Fev</span>
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FRAME 02 — AGENDA (Desktop) ============ -->
+  <section id="frame-agenda" class="frame">
+  <div class="mx-auto max-w-[1400px] px-6 py-8">
+    <div class="flex gap-6">
+      <!-- Sidebar -->
+      <aside class="w-[260px] shrink-0">
+        <div class="h-[900px] rounded-2xl bg-white border border-slate-200 overflow-hidden">
+          <div class="px-5 pt-6 pb-4">
+            <div class="text-2xl font-semibold text-blue-600 leading-tight">AquaGest</div>
+            <div class="text-sm text-slate-500">Gestão de Piscinas</div>
+          </div>
+
+          <nav class="px-3 py-2 space-y-1">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+              <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🏠</span>
+              Dashboard
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 font-medium" href="#">
+              <span class="h-9 w-9 rounded-lg bg-white border border-blue-100 grid place-items-center">📅</span>
+              Agenda
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+              <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">👥</span>
+              Clientes
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+              <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🧾</span>
+              Atendimentos
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+              <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📦</span>
+              Produtos
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+              <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🛒</span>
+              Vendas
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+              <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">💳</span>
+              Financeiro
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+              <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">⚙️</span>
+              Configurações
+            </a>
+          </nav>
+
+          <div class="mt-4 border-t border-slate-200 px-5 py-4 flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 grid place-items-center">🙂</div>
+            <div>
+              <div class="font-medium leading-tight">João Almeida</div>
+              <div class="text-xs text-slate-500">Piscineiro</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="flex-1">
+        <!-- Header -->
+        <div class="flex items-center justify-between">
+          <h1 class="text-3xl font-semibold tracking-tight">Agenda</h1>
+
+          <button class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+            <span class="text-lg leading-none">+</span>
+            Agendar Visita
+          </button>
+        </div>
+
+        <!-- Tabs (Lista / Calendário) -->
+        <div class="mt-6 inline-flex rounded-xl border border-slate-200 bg-white p-1" data-tabs="agenda">
+          <button data-tab="lista" class="px-4 py-2 text-sm rounded-lg bg-blue-600 text-white">Lista</button>
+          <button data-tab="calendario" class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Calendário</button>
+        </div>
+
+        <!-- Filters row (kept for both views) -->
+        <div class="mt-4 flex items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            <button class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-100 text-sm font-medium">Todos</button>
+            <button class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 hover:bg-slate-50">Agendados 5</button>
+            <button class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 hover:bg-slate-50">Em andamento 2</button>
+            <button class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-100 text-sm font-medium">Atrasados 1</button>
+          </div>
+
+          <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+            <button class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Hoje</button>
+            <button class="px-4 py-2 text-sm rounded-lg bg-blue-600 text-white">Semana</button>
+            <button class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Mês</button>
+          </div>
+        </div>
+
+        <!-- LISTA panel -->
+        <section data-panel="lista" class="mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+          <div class="flex items-center gap-4 px-6 py-5 border-b border-slate-200">
+            <div class="w-24">
+              <div class="text-3xl font-semibold leading-none">19</div>
+              <div class="text-sm text-slate-500">Sex</div>
+            </div>
+            <div class="flex-1">
+              <div class="text-lg font-semibold">Carlos Silva</div>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-500">
+                <span class="inline-flex items-center rounded-full bg-slate-50 border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700">Recorrente</span>
+                <span>Casa Praia • Piscina 1</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Em andamento</span>
+              <button class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Iniciar</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 px-6 py-5 border-b border-slate-200">
+            <div class="w-24">
+              <div class="text-3xl font-semibold leading-none">19</div>
+              <div class="text-sm text-slate-500">Sex</div>
+            </div>
+            <div class="flex-1">
+              <div class="text-lg font-semibold">Ana Souza</div>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-500">
+                <span class="inline-flex items-center rounded-full bg-slate-50 border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700">Recorrente</span>
+                <span>Chácara Oliveira • Piscina 1</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center rounded-full bg-rose-50 text-rose-700 px-3 py-1 text-xs font-medium border border-rose-100">Atrasada</span>
+              <button class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Iniciar</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 px-6 py-5 border-b border-slate-200">
+            <div class="w-24">
+              <div class="text-3xl font-semibold leading-none">19</div>
+              <div class="text-sm text-slate-500">Sex</div>
+            </div>
+            <div class="flex-1">
+              <div class="text-lg font-semibold">Condomínio do Lago</div>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-500">
+                <span class="inline-flex items-center rounded-full bg-slate-50 border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700">Avulsa</span>
+                <span>Piscina 1</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center rounded-full bg-blue-50 text-blue-700 px-3 py-1 text-xs font-medium border border-blue-100">Agendada</span>
+              <button class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Iniciar</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 px-6 py-5">
+            <div class="w-24">
+              <div class="text-3xl font-semibold leading-none">20</div>
+              <div class="text-sm text-slate-500">Sáb</div>
+            </div>
+            <div class="flex-1">
+              <div class="text-lg font-semibold">Eduardo Lima</div>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-500">
+                <span class="inline-flex items-center rounded-full bg-slate-50 border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700">Recorrente</span>
+                <span>Sítio Horizonte • Piscina 2</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 px-3 py-1 text-xs font-medium border border-amber-100">Pendente</span>
+              <button class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Iniciar</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CALENDÁRIO panel -->
+        <section data-panel="calendario" class="hidden mt-4 grid grid-cols-12 gap-4">
+          <!-- Calendar card -->
+          <div class="col-span-8 rounded-2xl bg-white border border-slate-200 shadow-sm p-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm text-slate-500">Calendário</div>
+                <div id="calTitle" class="text-xl font-semibold mt-1">—</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="calPrev" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm hover:bg-slate-50">←</button>
+                <button id="calToday" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm hover:bg-slate-50">Hoje</button>
+                <button id="calNext" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm hover:bg-slate-50">→</button>
+              </div>
+            </div>
+
+            <!-- Weekdays -->
+            <div class="mt-5 grid grid-cols-7 text-xs font-semibold text-slate-500">
+              <div class="py-2">Dom</div><div class="py-2">Seg</div><div class="py-2">Ter</div><div class="py-2">Qua</div><div class="py-2">Qui</div><div class="py-2">Sex</div><div class="py-2">Sáb</div>
+            </div>
+
+            <!-- Grid days -->
+            <div id="calGrid" class="grid grid-cols-7 gap-2"></div>
+
+            <div class="mt-4 text-xs text-slate-500">
+              Dica: bolinhas indicam quantidade de trabalhos no dia.
+            </div>
+          </div>
+
+          <!-- Day details -->
+          <div class="col-span-4 rounded-2xl bg-white border border-slate-200 shadow-sm p-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm text-slate-500">Trabalhos do dia</div>
+                <div id="dayTitle" class="text-lg font-semibold mt-1">—</div>
+              </div>
+              <button class="rounded-xl bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                + Visita
+              </button>
+            </div>
+
+            <div id="dayList" class="mt-4 space-y-3">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</section>
+
+  <!-- ============ FRAME 03 — CLIENTES (Desktop) ============ -->
+  <section id="frame-clientes" class="frame">
+    <div class="mx-auto max-w-[1400px] px-6 py-8">
+      <div class="flex gap-6">
+        <!-- Sidebar minimal (reuse visually) -->
+        <aside class="w-[260px] shrink-0">
+          <div class="h-[900px] rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div class="px-5 pt-6 pb-4">
+              <div class="text-2xl font-semibold text-blue-600 leading-tight">AquaGest</div>
+              <div class="text-sm text-slate-500">Gestão de Piscinas</div>
+            </div>
+            <nav class="px-3 py-2 space-y-1">
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🏠</span>Dashboard</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📅</span>Agenda</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 font-medium" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-blue-100 grid place-items-center">👥</span>Clientes</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🧾</span>Atendimentos</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📦</span>Produtos</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🛒</span>Vendas</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">💳</span>Financeiro</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">⚙️</span>Configurações</a>
+            </nav>
+            <div class="mt-4 border-t border-slate-200 px-5 py-4 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 grid place-items-center">🙂</div>
+              <div>
+                <div class="font-medium leading-tight">João Almeida</div>
+                <div class="text-xs text-slate-500">Piscineiro</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="flex-1">
+          <div class="flex items-center justify-between">
+            <h1 class="text-3xl font-semibold tracking-tight">Clientes</h1>
+            <button class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">+ Novo Cliente</button>
+          </div>
+
+          <div class="mt-6">
+            <input
+              class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100"
+              placeholder="Buscar por nome ou telefone…"
+            />
+          </div>
+
+          <section class="mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 text-xs font-semibold text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+              <div class="col-span-4">Nome</div>
+              <div class="col-span-2">Piscinas</div>
+              <div class="col-span-3">Próxima visita</div>
+              <div class="col-span-2">Pendências</div>
+              <div class="col-span-1 text-right">Ações</div>
+            </div>
+
+            <!-- Rows -->
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+              <div class="col-span-4 font-medium">Carlos Silva</div>
+              <div class="col-span-2 text-slate-600">2</div>
+              <div class="col-span-3 text-slate-600">02 Mar • Casa Praia</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 px-3 py-1 text-xs font-medium border border-amber-100">1 pendente</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Abrir</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+              <div class="col-span-4 font-medium">Ana Souza</div>
+              <div class="col-span-2 text-slate-600">1</div>
+              <div class="col-span-3 text-slate-600">02 Mar • Chácara</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-rose-50 text-rose-700 px-3 py-1 text-xs font-medium border border-rose-100">2 pendentes</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Abrir</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4">
+              <div class="col-span-4 font-medium">Eduardo Lima</div>
+              <div class="col-span-2 text-slate-600">3</div>
+              <div class="col-span-3 text-slate-600">03 Mar • Sítio</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Em dia</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Abrir</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FRAME 04 — CLIENTE DETALHE (Desktop) ============ -->
+  <section id="frame-cliente-detalhe" class="frame">
+    <div class="mx-auto max-w-[1400px] px-6 py-8">
+      <div class="flex gap-6">
+        <!-- Sidebar -->
+        <aside class="w-[260px] shrink-0">
+          <div class="h-[900px] rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div class="px-5 pt-6 pb-4">
+              <div class="text-2xl font-semibold text-blue-600 leading-tight">AquaGest</div>
+              <div class="text-sm text-slate-500">Gestão de Piscinas</div>
+            </div>
+            <nav class="px-3 py-2 space-y-1">
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🏠</span>Dashboard</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📅</span>Agenda</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 font-medium" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-blue-100 grid place-items-center">👥</span>Clientes</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🧾</span>Atendimentos</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📦</span>Produtos</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🛒</span>Vendas</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">💳</span>Financeiro</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">⚙️</span>Configurações</a>
+            </nav>
+            <div class="mt-4 border-t border-slate-200 px-5 py-4 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 grid place-items-center">🙂</div>
+              <div>
+                <div class="font-medium leading-tight">João Almeida</div>
+                <div class="text-xs text-slate-500">Piscineiro</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="flex-1">
+          <div class="flex items-center justify-between">
+            <h1 class="text-3xl font-semibold tracking-tight">Carlos Silva</h1>
+            <div class="flex gap-2">
+              <button class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">Editar</button>
+              <button class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">Agendar visita</button>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-12 gap-4">
+            <!-- Left column (8) -->
+            <div class="col-span-8 space-y-4">
+              <section class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <div class="text-sm text-slate-500">Dados principais</div>
+                    <div class="mt-1 font-semibold text-lg">Carlos Silva</div>
+                    <div class="mt-1 text-sm text-slate-500">Plano: <span class="font-medium text-slate-700">Recorrente</span> • <span class="font-medium text-slate-700">R$ 220/mês</span></div>
+                  </div>
+                  <button class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm hover:bg-slate-50">WhatsApp</button>
+                </div>
+              </section>
+
+              <section class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-lg font-semibold">Locais</h2>
+                  <button class="text-sm text-blue-700 hover:underline">+ Novo local</button>
+                </div>
+
+                <div class="mt-4 space-y-3">
+                  <div class="rounded-xl border border-slate-200 p-4">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <div class="font-semibold">Casa Praia</div>
+                        <div class="text-sm text-slate-500">Rua Exemplo, 123 • Taubaté</div>
+                      </div>
+                      <button class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Agendar visita</button>
+                    </div>
+                    <div class="mt-3 text-sm text-slate-500">Piscinas</div>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                      <span class="inline-flex items-center rounded-full bg-slate-50 border border-slate-200 px-3 py-1 text-xs font-medium">Piscina 1</span>
+                      <span class="inline-flex items-center rounded-full bg-slate-50 border border-slate-200 px-3 py-1 text-xs font-medium">Piscina 2</span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-xl border border-slate-200 p-4">
+                    <div class="flex items-center justify-between">
+                      <div>
+                        <div class="font-semibold">Chácara</div>
+                        <div class="text-sm text-slate-500">Estrada X, km 5</div>
+                      </div>
+                      <button class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Agendar visita</button>
+                    </div>
+                    <div class="mt-3 text-sm text-slate-500">Piscinas</div>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                      <span class="inline-flex items-center rounded-full bg-slate-50 border border-slate-200 px-3 py-1 text-xs font-medium">Piscina 1</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+                <h2 class="text-lg font-semibold">Histórico recente</h2>
+                <div class="mt-4 space-y-3">
+                  <div class="rounded-xl border border-slate-200 p-4 flex items-center justify-between">
+                    <div>
+                      <div class="font-medium">02 Mar • Casa Praia • Piscina 1</div>
+                      <div class="text-sm text-slate-500">pH 7.4 • Cloro 1.5 • Com fotos</div>
+                    </div>
+                    <button class="text-blue-700 text-sm hover:underline">Abrir</button>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 p-4 flex items-center justify-between">
+                    <div>
+                      <div class="font-medium">23 Fev • Casa Praia • Piscina 2</div>
+                      <div class="text-sm text-slate-500">pH 7.2 • Cloro 1.2</div>
+                    </div>
+                    <button class="text-blue-700 text-sm hover:underline">Abrir</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Right column (4) -->
+            <aside class="col-span-4 space-y-4">
+              <section class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+                <h2 class="text-lg font-semibold">Próximas visitas</h2>
+                <div class="mt-4 space-y-2 text-sm">
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">03 Mar</span>
+                    <span class="font-medium">Casa Praia</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">10 Mar</span>
+                    <span class="font-medium">Chácara</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+                <h2 class="text-lg font-semibold">Mensalidades</h2>
+                <div class="mt-4 space-y-2 text-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-500">Mar/2026</span>
+                    <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 px-3 py-1 text-xs font-medium border border-amber-100">Pendente</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-500">Fev/2026</span>
+                    <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Pago</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+                <h2 class="text-lg font-semibold">Ações rápidas</h2>
+                <div class="mt-4 grid gap-2">
+                  <button class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">Registrar venda</button>
+                  <button class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">Enviar WhatsApp</button>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FRAME 05 — ATENDIMENTO (Desktop) ============ -->
+  <section id="frame-atendimento-desktop" class="frame">
+  <div class="mx-auto max-w-[1400px] px-6 py-8">
+    <div class="flex gap-6">
+      <!-- Sidebar (reuse visually) -->
+      <aside class="w-[260px] shrink-0">
+        <div class="h-[900px] rounded-2xl bg-white border border-slate-200 overflow-hidden">
+          <div class="px-5 pt-6 pb-4">
+            <div class="text-2xl font-semibold text-blue-600 leading-tight">AquaGest</div>
+            <div class="text-sm text-slate-500">Gestão de Piscinas</div>
+          </div>
+          <nav class="px-3 py-2 space-y-1">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🏠</span>Dashboard</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📅</span>Agenda</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">👥</span>Clientes</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 font-medium" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-blue-100 grid place-items-center">🧾</span>Atendimentos</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📦</span>Produtos</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🛒</span>Vendas</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">💳</span>Financeiro</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">⚙️</span>Configurações</a>
+          </nav>
+          <div class="mt-4 border-t border-slate-200 px-5 py-4 flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 grid place-items-center">🙂</div>
+            <div>
+              <div class="font-medium leading-tight">João Almeida</div>
+              <div class="text-xs text-slate-500">Piscineiro</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="flex-1">
+        <!-- Header -->
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-semibold tracking-tight">Carlos Silva • Casa Praia • Piscina 1</h1>
+            <div class="mt-1 text-sm text-slate-500">
+              02/03/2026 • Status: <span class="text-emerald-700 font-medium">Em andamento</span>
+            </div>
+          </div>
+          <button class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+            Finalizar
+          </button>
+        </div>
+
+        <!-- Tabs (functional) -->
+        <div class="mt-6 inline-flex rounded-xl border border-slate-200 bg-white p-1" data-tabs="atendimento">
+          <button data-tab="checklist" class="px-4 py-2 text-sm rounded-lg bg-blue-600 text-white">Checklist</button>
+          <button data-tab="medicoes" class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Medições</button>
+          <button data-tab="fotos" class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Fotos</button>
+        </div>
+
+        <!-- Panels -->
+        <div class="mt-4">
+          <!-- Checklist panel -->
+          <section data-panel="checklist" class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <h2 class="text-lg font-semibold">Checklist</h2>
+
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="h-4 w-4 rounded border-slate-300"/>
+                <span class="font-medium">Limpeza borda</span>
+              </label>
+              <label class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="h-4 w-4 rounded border-slate-300"/>
+                <span class="font-medium">Aspiração</span>
+              </label>
+              <label class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="h-4 w-4 rounded border-slate-300"/>
+                <span class="font-medium">Skimmer</span>
+              </label>
+              <label class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="h-4 w-4 rounded border border-slate-300"/>
+                <span class="font-medium">Retrolavagem</span>
+              </label>
+              <label class="flex items-center gap-3 rounded-xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="h-4 w-4 rounded border border-slate-300"/>
+                <span class="font-medium">Filtro</span>
+              </label>
+            </div>
+
+            <div class="mt-4">
+              <label class="text-sm font-medium text-slate-700">Observações do serviço</label>
+              <textarea class="mt-2 w-full min-h-[120px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100" placeholder="Ex: água ok, reforçar cloro na próxima…"></textarea>
+            </div>
+          </section>
+
+          <!-- Medições panel -->
+          <section data-panel="medicoes" class="hidden rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <h2 class="text-lg font-semibold">Medições</h2>
+
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <div>
+                <label class="text-sm font-medium text-slate-700">pH</label>
+                <input class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100" placeholder="Ex: 7.4"/>
+              </div>
+              <div>
+                <label class="text-sm font-medium text-slate-700">Cloro</label>
+                <input class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100" placeholder="Ex: 1.5"/>
+              </div>
+              <div>
+                <label class="text-sm font-medium text-slate-700">Alcalinidade</label>
+                <input class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100" placeholder="Ex: 90"/>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label class="text-sm font-medium text-slate-700">Produtos aplicados (texto livre)</label>
+              <textarea class="mt-2 w-full min-h-[120px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100" placeholder="Ex: 200ml algicida, 150g cloro granulado…"></textarea>
+            </div>
+          </section>
+
+          <!-- Fotos panel -->
+          <section data-panel="fotos" class="hidden rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <h2 class="text-lg font-semibold">Fotos (Antes / Depois)</h2>
+
+            <div class="mt-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center">
+              <div class="text-sm text-slate-600">Arraste ou clique para enviar</div>
+              <div class="mt-2 text-xs text-slate-500">Sugestão: 1–3 fotos “Antes” e 1–3 fotos “Depois”</div>
+              <button class="mt-4 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+                Selecionar arquivos
+              </button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <div class="aspect-video rounded-xl bg-slate-100 border border-slate-200 grid place-items-center text-slate-500 text-sm">Preview 1</div>
+              <div class="aspect-video rounded-xl bg-slate-100 border border-slate-200 grid place-items-center text-slate-500 text-sm">Preview 2</div>
+              <div class="aspect-video rounded-xl bg-slate-100 border border-slate-200 grid place-items-center text-slate-500 text-sm">Preview 3</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky footer actions -->
+        <div class="mt-6 flex justify-end gap-2">
+          <button class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">
+            Salvar rascunho
+          </button>
+          <button class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+            Finalizar atendimento
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+  <!-- ============ FRAME 06 — ATENDIMENTO (Mobile 390px) ============ -->
+  <section id="frame-atendimento-mobile" class="frame">
+    <div class="mx-auto max-w-[1400px] px-6 py-8">
+      <div class="flex items-start gap-8">
+        <div class="w-[390px] rounded-[36px] bg-white border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Phone status bar -->
+          <div class="px-6 pt-5 pb-3 flex items-center justify-between text-sm text-slate-500">
+            <span>9:41</span>
+            <span>📶  🔋</span>
+          </div>
+
+          <div class="px-6 pb-4">
+            <div class="text-xl font-semibold">Carlos Silva</div>
+            <div class="text-sm text-slate-500">Casa Praia • Piscina 1</div>
+            <div class="mt-2 inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">
+              Em andamento
+            </div>
+
+            <div class="mt-4 inline-flex w-full rounded-xl border border-slate-200 bg-white p-1">
+              <button class="flex-1 px-3 py-2 text-sm rounded-lg bg-blue-600 text-white">Checklist</button>
+              <button class="flex-1 px-3 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Medições</button>
+              <button class="flex-1 px-3 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Fotos</button>
+            </div>
+          </div>
+
+          <div class="px-6 pb-24 space-y-3">
+            <label class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+              <input type="checkbox" class="h-4 w-4 rounded border-slate-300"/>
+              <span class="font-medium">Limpeza borda</span>
+            </label>
+            <label class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+              <input type="checkbox" class="h-4 w-4 rounded border-slate-300"/>
+              <span class="font-medium">Aspiração</span>
+            </label>
+            <label class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+              <input type="checkbox" class="h-4 w-4 rounded border-slate-300"/>
+              <span class="font-medium">Skimmer</span>
+            </label>
+            <label class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+              <input type="checkbox" class="h-4 w-4 rounded border-slate-300"/>
+              <span class="font-medium">Retrolavagem</span>
+            </label>
+            <label class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4 hover:bg-slate-50 cursor-pointer">
+              <input type="checkbox" class="h-4 w-4 rounded border-slate-300"/>
+              <span class="font-medium">Filtro</span>
+            </label>
+          </div>
+
+          <!-- Bottom actions -->
+          <div class="absolute translate-y-[-88px] w-[390px] px-6">
+            <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-3 flex gap-2">
+              <button class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium hover:bg-slate-50">Salvar</button>
+              <button class="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700">Finalizar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-xl">
+          <h2 class="text-2xl font-semibold">Frame 06 — Mobile</h2>
+          <p class="mt-2 text-slate-600">
+            Aqui está o layout mobile-first da tela de atendimento (checklist). As abas de Medições/Fotos você replica
+            com o mesmo container e troca o conteúdo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FRAME 07 — RESUMO + WHATSAPP ============ -->
+  <section id="frame-resumo-whatsapp" class="frame">
+    <div class="mx-auto max-w-[1400px] px-6 py-16">
+      <div class="mx-auto max-w-3xl rounded-2xl bg-white border border-slate-200 shadow-sm p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-semibold tracking-tight">Resumo do atendimento</h1>
+            <div class="mt-1 text-sm text-slate-500">Carlos Silva • Casa Praia • Piscina 1 • 02/03/2026</div>
+          </div>
+          <button class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">Editar</button>
+        </div>
+
+        <div class="mt-6 space-y-5">
+          <div class="rounded-2xl border border-slate-200 p-5">
+            <div class="font-semibold">✔ Serviços realizados</div>
+            <ul class="mt-2 text-sm text-slate-600 list-disc pl-5 space-y-1">
+              <li>Limpeza borda</li>
+              <li>Aspiração</li>
+              <li>Skimmer</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-5">
+            <div class="font-semibold">📊 Medições</div>
+            <div class="mt-2 grid grid-cols-3 gap-3 text-sm">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="text-slate-500">pH</div>
+                <div class="font-semibold text-lg">7.4</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="text-slate-500">Cloro</div>
+                <div class="font-semibold text-lg">1.5</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="text-slate-500">Alcalinidade</div>
+                <div class="font-semibold text-lg">90</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-5">
+            <div class="font-semibold">📝 Observações</div>
+            <p class="mt-2 text-sm text-slate-600">
+              Água bem limpa. Recomendo reforçar cloro na próxima visita se chover.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button id="openWhatsModal" class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700">
+            Gerar mensagem WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal -->
+      <div id="whatsModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50">
+        <div class="min-h-full flex items-center justify-center p-6">
+          <div class="w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-xl p-6">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-semibold">Mensagem para WhatsApp</h3>
+              <button id="closeWhatsModal" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm hover:bg-slate-50">Fechar</button>
+            </div>
+
+            <textarea id="whatsText" class="mt-4 w-full min-h-[220px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100">
+Olá, segue o resumo da manutenção da sua piscina:
+
+Serviços realizados:
+- Limpeza borda
+- Aspiração
+- Skimmer
+
+Medições:
+pH: 7.4
+Cloro: 1.5
+Alcalinidade: 90
+
+Qualquer dúvida estou à disposição.
+            </textarea>
+
+            <div class="mt-4 flex justify-end gap-2">
+              <button id="copyWhats" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">
+                Copiar mensagem
+              </button>
+              <button id="okWhats" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+                Ok
+              </button>
+            </div>
+
+            <div id="copyToast" class="mt-3 hidden text-sm text-emerald-700">
+              ✅ Mensagem copiada!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FRAME 08 — PRODUTOS & ESTOQUE (Desktop) ============ -->
+  <section id="frame-produtos" class="frame">
+    <div class="mx-auto max-w-[1400px] px-6 py-8">
+      <div class="flex gap-6">
+        <!-- Sidebar -->
+        <aside class="w-[260px] shrink-0">
+          <div class="h-[900px] rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div class="px-5 pt-6 pb-4">
+              <div class="text-2xl font-semibold text-blue-600 leading-tight">AquaGest</div>
+              <div class="text-sm text-slate-500">Gestão de Piscinas</div>
+            </div>
+
+            <nav class="px-3 py-2 space-y-1">
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🏠</span>Dashboard
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📅</span>Agenda
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">👥</span>Clientes
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🧾</span>Atendimentos
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 font-medium" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-blue-100 grid place-items-center">📦</span>Produtos
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🛒</span>Vendas
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">💳</span>Financeiro
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">⚙️</span>Configurações
+              </a>
+            </nav>
+
+            <div class="mt-4 border-t border-slate-200 px-5 py-4 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 grid place-items-center">🙂</div>
+              <div>
+                <div class="font-medium leading-tight">João Almeida</div>
+                <div class="text-xs text-slate-500">Piscineiro</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1">
+          <!-- Header -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-3xl font-semibold tracking-tight">Produtos</h1>
+              <div class="mt-1 text-sm text-slate-500">Cadastro + estoque simples (entrada/saída manual)</div>
+            </div>
+
+            <div class="flex gap-2">
+              <button id="openMoveModal"
+                class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">
+                Movimentar estoque
+              </button>
+              <button class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+                + Novo produto
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="mt-6 inline-flex rounded-xl border border-slate-200 bg-white p-1" data-tabs="produtos">
+            <button data-tab="catalogo" class="px-4 py-2 text-sm rounded-lg bg-blue-600 text-white">Catálogo</button>
+            <button data-tab="estoque" class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Estoque</button>
+            <button data-tab="movimentos" class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Movimentações</button>
+          </div>
+
+          <!-- Filters row -->
+          <div class="mt-4 flex items-center justify-between gap-4">
+            <div class="flex-1">
+              <input class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100"
+                placeholder="Buscar produto (ex: cloro, algicida, barrilha)..." />
+            </div>
+            <div class="flex gap-2">
+              <button class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium hover:bg-slate-50">Filtros</button>
+              <button class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium hover:bg-slate-50">Exportar</button>
+            </div>
+          </div>
+
+          <!-- CATALOGO panel -->
+          <section data-panel="catalogo" class="mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 text-xs font-semibold text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+              <div class="col-span-5">Produto</div>
+              <div class="col-span-2">Unidade</div>
+              <div class="col-span-2">Preço venda</div>
+              <div class="col-span-2">Ativo</div>
+              <div class="col-span-1 text-right">Ações</div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+              <div class="col-span-5">
+                <div class="font-medium">Cloro granulado</div>
+                <div class="text-sm text-slate-500">Categoria: Químicos</div>
+              </div>
+              <div class="col-span-2 text-slate-600">kg</div>
+              <div class="col-span-2 font-medium">R$ 38,90</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Ativo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Editar</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+              <div class="col-span-5">
+                <div class="font-medium">Algicida manutenção</div>
+                <div class="text-sm text-slate-500">Categoria: Químicos</div>
+              </div>
+              <div class="col-span-2 text-slate-600">L</div>
+              <div class="col-span-2 font-medium">R$ 29,90</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Ativo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Editar</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4">
+              <div class="col-span-5">
+                <div class="font-medium">Barrilha leve</div>
+                <div class="text-sm text-slate-500">Categoria: Químicos</div>
+              </div>
+              <div class="col-span-2 text-slate-600">kg</div>
+              <div class="col-span-2 font-medium">R$ 24,90</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-slate-50 text-slate-700 px-3 py-1 text-xs font-medium border border-slate-200">Ativo</span>
+              </div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Editar</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ESTOQUE panel -->
+          <section data-panel="estoque" class="hidden mt-4">
+            <div class="grid grid-cols-12 gap-4">
+              <div class="col-span-8 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200 bg-slate-50">
+                  <div class="text-sm text-slate-500">Saldo atual</div>
+                  <div class="text-lg font-semibold mt-1">Estoque</div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-4 px-6 py-4 text-xs font-semibold text-slate-500 uppercase border-b border-slate-200">
+                  <div class="col-span-6">Produto</div>
+                  <div class="col-span-2">Unid.</div>
+                  <div class="col-span-2">Saldo</div>
+                  <div class="col-span-2">Mínimo</div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+                  <div class="col-span-6 font-medium">Cloro granulado</div>
+                  <div class="col-span-2 text-slate-600">kg</div>
+                  <div class="col-span-2 font-semibold text-rose-700">1.2</div>
+                  <div class="col-span-2 text-slate-600">2.0</div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+                  <div class="col-span-6 font-medium">Algicida manutenção</div>
+                  <div class="col-span-2 text-slate-600">L</div>
+                  <div class="col-span-2 font-semibold">4.0</div>
+                  <div class="col-span-2 text-slate-600">2.0</div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-4 px-6 py-4">
+                  <div class="col-span-6 font-medium">Barrilha leve</div>
+                  <div class="col-span-2 text-slate-600">kg</div>
+                  <div class="col-span-2 font-semibold">3.5</div>
+                  <div class="col-span-2 text-slate-600">1.0</div>
+                </div>
+              </div>
+
+              <aside class="col-span-4 space-y-4">
+                <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6">
+                  <div class="text-sm text-slate-500">Alertas</div>
+                  <div class="text-lg font-semibold mt-1">Estoque baixo</div>
+                  <div class="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm">
+                    <div class="font-semibold text-rose-700">Cloro granulado</div>
+                    <div class="text-rose-700/80">Saldo 1.2kg • Mínimo 2.0kg</div>
+                  </div>
+                  <button class="mt-4 w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+                    Movimentar agora
+                  </button>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6">
+                  <div class="text-sm text-slate-500">Dica</div>
+                  <div class="text-lg font-semibold mt-1">MVP simples</div>
+                  <p class="mt-2 text-sm text-slate-600">
+                    Estoque é manual: entrada/saída. Quando integrar com “produtos aplicados no atendimento”, você pode
+                    automatizar a baixa.
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- MOVIMENTACOES panel -->
+          <section data-panel="movimentos" class="hidden mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 text-xs font-semibold text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+              <div class="col-span-3">Data</div>
+              <div class="col-span-4">Produto</div>
+              <div class="col-span-2">Tipo</div>
+              <div class="col-span-2">Qtd.</div>
+              <div class="col-span-1 text-right">Ações</div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+              <div class="col-span-3 text-slate-600">02/03/2026</div>
+              <div class="col-span-4 font-medium">Cloro granulado</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Entrada</span>
+              </div>
+              <div class="col-span-2 font-medium">+5.0 kg</div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Ver</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4">
+              <div class="col-span-3 text-slate-600">01/03/2026</div>
+              <div class="col-span-4 font-medium">Cloro granulado</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-rose-50 text-rose-700 px-3 py-1 text-xs font-medium border border-rose-100">Saída</span>
+              </div>
+              <div class="col-span-2 font-medium">-1.0 kg</div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Ver</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal: Movimentar estoque -->
+    <div id="moveModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50">
+      <div class="min-h-full flex items-center justify-center p-6">
+        <div class="w-full max-w-xl rounded-2xl bg-white border border-slate-200 shadow-xl p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Movimentar estoque</h3>
+            <button id="closeMoveModal" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm hover:bg-slate-50">Fechar</button>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <div class="col-span-2">
+              <label class="text-sm font-medium text-slate-700">Produto</label>
+              <select class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100">
+                <option>Cloro granulado</option>
+                <option>Algicida manutenção</option>
+                <option>Barrilha leve</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-sm font-medium text-slate-700">Tipo</label>
+              <select class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100">
+                <option>Entrada</option>
+                <option>Saída</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-sm font-medium text-slate-700">Quantidade</label>
+              <input class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100" placeholder="Ex: 2.5"/>
+            </div>
+
+            <div class="col-span-2">
+              <label class="text-sm font-medium text-slate-700">Motivo (opcional)</label>
+              <input class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100" placeholder="Ex: compra, uso em atendimento, ajuste…"/>
+            </div>
+          </div>
+
+          <div class="mt-5 flex justify-end gap-2">
+            <button id="cancelMove" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">Cancelar</button>
+            <button class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">Salvar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FRAME 09 — VENDAS (Desktop) ============ -->
+  <section id="frame-vendas" class="frame">
+    <div class="mx-auto max-w-[1400px] px-6 py-8">
+      <div class="flex gap-6">
+        <!-- Sidebar -->
+        <aside class="w-[260px] shrink-0">
+          <div class="h-[900px] rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div class="px-5 pt-6 pb-4">
+              <div class="text-2xl font-semibold text-blue-600 leading-tight">AquaGest</div>
+              <div class="text-sm text-slate-500">Gestão de Piscinas</div>
+            </div>
+
+            <nav class="px-3 py-2 space-y-1">
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🏠</span>Dashboard</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📅</span>Agenda</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">👥</span>Clientes</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🧾</span>Atendimentos</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📦</span>Produtos</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 font-medium" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-blue-100 grid place-items-center">🛒</span>Vendas
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">💳</span>Financeiro</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">⚙️</span>Configurações</a>
+            </nav>
+
+            <div class="mt-4 border-t border-slate-200 px-5 py-4 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 grid place-items-center">🙂</div>
+              <div>
+                <div class="font-medium leading-tight">João Almeida</div>
+                <div class="text-xs text-slate-500">Piscineiro</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1">
+          <!-- Header -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-3xl font-semibold tracking-tight">Vendas</h1>
+              <div class="mt-1 text-sm text-slate-500">Controle simples de vendas de produtos (MVP)</div>
+            </div>
+
+            <button id="openSaleModal" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+              + Nova venda
+            </button>
+          </div>
+
+          <!-- Summary cards -->
+          <div class="mt-6 grid grid-cols-12 gap-4">
+            <div class="col-span-4 rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">Total no período</div>
+              <div class="mt-2 text-3xl font-semibold">R$ 1.240,00</div>
+              <div class="mt-1 text-sm text-slate-500">12 vendas</div>
+            </div>
+            <div class="col-span-4 rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">Ticket médio</div>
+              <div class="mt-2 text-3xl font-semibold">R$ 103,33</div>
+              <div class="mt-1 text-sm text-slate-500">baseado no período</div>
+            </div>
+            <div class="col-span-4 rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">Top produto</div>
+              <div class="mt-2 text-3xl font-semibold">Cloro</div>
+              <div class="mt-1 text-sm text-slate-500">5 unidades</div>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="mt-4 flex items-center justify-between gap-4">
+            <div class="flex-1">
+              <input class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100"
+                placeholder="Buscar por cliente, produto ou data..." />
+            </div>
+            <div class="flex gap-2">
+              <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+                <button class="px-4 py-2 text-sm rounded-lg bg-blue-600 text-white">Mês</button>
+                <button class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Semana</button>
+                <button class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Hoje</button>
+              </div>
+              <button class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium hover:bg-slate-50">Filtros</button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <section class="mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 text-xs font-semibold text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+              <div class="col-span-2">Data</div>
+              <div class="col-span-4">Cliente</div>
+              <div class="col-span-3">Itens</div>
+              <div class="col-span-2">Total</div>
+              <div class="col-span-1 text-right">Ações</div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+              <div class="col-span-2 text-slate-600">02/03/2026</div>
+              <div class="col-span-4 font-medium">Carlos Silva</div>
+              <div class="col-span-3 text-slate-600">Cloro (2), Algicida (1)</div>
+              <div class="col-span-2 font-semibold">R$ 128,70</div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Ver</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+              <div class="col-span-2 text-slate-600">01/03/2026</div>
+              <div class="col-span-4 font-medium">Ana Souza</div>
+              <div class="col-span-3 text-slate-600">Cloro (1)</div>
+              <div class="col-span-2 font-semibold">R$ 38,90</div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Ver</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4">
+              <div class="col-span-2 text-slate-600">25/02/2026</div>
+              <div class="col-span-4 font-medium">Eduardo Lima</div>
+              <div class="col-span-3 text-slate-600">Barrilha (2)</div>
+              <div class="col-span-2 font-semibold">R$ 49,80</div>
+              <div class="col-span-1 text-right">
+                <button class="text-blue-700 text-sm hover:underline">Ver</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal: Nova venda -->
+    <div id="saleModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50">
+      <div class="min-h-full flex items-center justify-center p-6">
+        <div class="w-full max-w-3xl rounded-2xl bg-white border border-slate-200 shadow-xl p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold">Nova venda</h3>
+            <button id="closeSaleModal" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm hover:bg-slate-50">Fechar</button>
+          </div>
+
+          <!-- Header fields -->
+          <div class="mt-4 grid grid-cols-12 gap-3">
+            <div class="col-span-6">
+              <label class="text-sm font-medium text-slate-700">Cliente</label>
+              <select class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100">
+                <option>Carlos Silva</option>
+                <option>Ana Souza</option>
+                <option>Eduardo Lima</option>
+              </select>
+            </div>
+
+            <div class="col-span-3">
+              <label class="text-sm font-medium text-slate-700">Data</label>
+              <input type="date" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100"/>
+            </div>
+
+            <div class="col-span-3">
+              <label class="text-sm font-medium text-slate-700">Pagamento</label>
+              <select class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100">
+                <option>Pix</option>
+                <option>Dinheiro</option>
+                <option>Cartão</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Items table -->
+          <div class="mt-5 rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="grid grid-cols-12 gap-3 px-4 py-3 bg-slate-50 text-xs font-semibold text-slate-500 uppercase border-b border-slate-200">
+              <div class="col-span-5">Produto</div>
+              <div class="col-span-2">Qtd</div>
+              <div class="col-span-2">Preço</div>
+              <div class="col-span-2">Subtotal</div>
+              <div class="col-span-1 text-right"> </div>
+            </div>
+
+            <div id="saleItems" class="divide-y divide-slate-200">
+              <!-- Row template inserted by JS -->
+            </div>
+
+            <div class="px-4 py-3 bg-white flex items-center justify-between">
+              <button id="addSaleItem" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">
+                + Adicionar item
+              </button>
+              <div class="text-right">
+                <div class="text-xs text-slate-500">Total</div>
+                <div id="saleTotal" class="text-lg font-semibold">R$ 0,00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex justify-end gap-2">
+            <button id="cancelSale" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">
+              Cancelar
+            </button>
+            <button class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+              Salvar venda
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FRAME 10 — FINANCEIRO (Desktop) ============ -->
+  <section id="frame-financeiro" class="frame">
+    <div class="mx-auto max-w-[1400px] px-6 py-8">
+      <div class="flex gap-6">
+        <!-- Sidebar -->
+        <aside class="w-[260px] shrink-0">
+          <div class="h-[900px] rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <div class="px-5 pt-6 pb-4">
+              <div class="text-2xl font-semibold text-blue-600 leading-tight">AquaGest</div>
+              <div class="text-sm text-slate-500">Gestão de Piscinas</div>
+            </div>
+
+            <nav class="px-3 py-2 space-y-1">
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🏠</span>Dashboard</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📅</span>Agenda</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">👥</span>Clientes</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🧾</span>Atendimentos</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📦</span>Produtos</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🛒</span>Vendas</a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 font-medium" href="#">
+                <span class="h-9 w-9 rounded-lg bg-white border border-blue-100 grid place-items-center">💳</span>Financeiro
+              </a>
+              <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">⚙️</span>Configurações</a>
+            </nav>
+
+            <div class="mt-4 border-t border-slate-200 px-5 py-4 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 grid place-items-center">🙂</div>
+              <div>
+                <div class="font-medium leading-tight">João Almeida</div>
+                <div class="text-xs text-slate-500">Piscineiro</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1">
+          <!-- Header -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-3xl font-semibold tracking-tight">Financeiro</h1>
+              <div class="mt-1 text-sm text-slate-500">Mensalidades e controle de pagamento (pendente / pago / atrasado)</div>
+            </div>
+
+            <div class="flex gap-2">
+              <button class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">
+                Exportar
+              </button>
+              <button class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+                Gerar mensalidades
+              </button>
+            </div>
+          </div>
+
+          <!-- Month selector + KPIs -->
+          <div class="mt-6 grid grid-cols-12 gap-4">
+            <div class="col-span-4 rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">Competência</div>
+              <div class="mt-2 flex items-center justify-between">
+                <div class="text-2xl font-semibold">Março / 2026</div>
+                <div class="flex gap-2">
+                  <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm hover:bg-slate-50">←</button>
+                  <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm hover:bg-slate-50">→</button>
+                </div>
+              </div>
+              <div class="mt-2 text-sm text-slate-500">Dica: controle manual (sem comprovante)</div>
+            </div>
+
+            <div class="col-span-4 rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">Pendente</div>
+              <div class="mt-2 text-3xl font-semibold">R$ 2.450,00</div>
+              <div class="mt-1 text-sm text-slate-500">5 clientes</div>
+            </div>
+
+            <div class="col-span-4 rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <div class="text-sm text-slate-500">Recebido</div>
+              <div class="mt-2 text-3xl font-semibold">R$ 5.200,00</div>
+              <div class="mt-1 text-sm text-slate-500">12 pagamentos</div>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="mt-4 flex items-center justify-between gap-4">
+            <div class="flex-1">
+              <input class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100"
+                placeholder="Buscar por cliente..." />
+            </div>
+            <div class="flex gap-2">
+              <button class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium hover:bg-slate-50">Status</button>
+              <button class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium hover:bg-slate-50">Ordenar</button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <section class="mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 text-xs font-semibold text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+              <div class="col-span-4">Cliente</div>
+              <div class="col-span-2">Plano</div>
+              <div class="col-span-2">Valor</div>
+              <div class="col-span-2">Status</div>
+              <div class="col-span-2 text-right">Ações</div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+              <div class="col-span-4 font-medium">Carlos Silva</div>
+              <div class="col-span-2 text-slate-600">Recorrente</div>
+              <div class="col-span-2 font-semibold">R$ 220,00</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-700 px-3 py-1 text-xs font-medium border border-amber-100">Pendente</span>
+              </div>
+              <div class="col-span-2 text-right flex justify-end gap-2">
+                <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm hover:bg-slate-50">Detalhes</button>
+                <button class="rounded-xl bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">Marcar pago</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-slate-200">
+              <div class="col-span-4 font-medium">Ana Souza</div>
+              <div class="col-span-2 text-slate-600">Recorrente</div>
+              <div class="col-span-2 font-semibold">R$ 240,00</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-rose-50 text-rose-700 px-3 py-1 text-xs font-medium border border-rose-100">Atrasado</span>
+              </div>
+              <div class="col-span-2 text-right flex justify-end gap-2">
+                <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm hover:bg-slate-50">Detalhes</button>
+                <button class="rounded-xl bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">Marcar pago</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 px-6 py-4">
+              <div class="col-span-4 font-medium">Eduardo Lima</div>
+              <div class="col-span-2 text-slate-600">Recorrente</div>
+              <div class="col-span-2 font-semibold">R$ 200,00</div>
+              <div class="col-span-2">
+                <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Pago</span>
+              </div>
+              <div class="col-span-2 text-right flex justify-end gap-2">
+                <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm hover:bg-slate-50">Detalhes</button>
+                <button class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm hover:bg-slate-50">Recibo</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FRAME 11 — CONFIGURAÇÕES (Desktop) ============ -->
+<section id="frame-configuracoes" class="frame">
+  <div class="mx-auto max-w-[1400px] px-6 py-8">
+    <div class="flex gap-6">
+      <!-- Sidebar -->
+      <aside class="w-[260px] shrink-0">
+        <div class="h-[900px] rounded-2xl bg-white border border-slate-200 overflow-hidden">
+          <div class="px-5 pt-6 pb-4">
+            <div class="text-2xl font-semibold text-blue-600 leading-tight">AquaGest</div>
+            <div class="text-sm text-slate-500">Gestão de Piscinas</div>
+          </div>
+
+          <nav class="px-3 py-2 space-y-1">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🏠</span>Dashboard</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📅</span>Agenda</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">👥</span>Clientes</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🧾</span>Atendimentos</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">📦</span>Produtos</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">🛒</span>Vendas</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-50" href="#"><span class="h-9 w-9 rounded-lg bg-white border border-slate-200 grid place-items-center">💳</span>Financeiro</a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-blue-50 text-blue-700 font-medium" href="#">
+              <span class="h-9 w-9 rounded-lg bg-white border border-blue-100 grid place-items-center">⚙️</span>Configurações
+            </a>
+          </nav>
+
+          <div class="mt-4 border-t border-slate-200 px-5 py-4 flex items-center gap-3">
+            <div class="h-10 w-10 rounded-full bg-slate-100 border border-slate-200 grid place-items-center">🙂</div>
+            <div>
+              <div class="font-medium leading-tight">João Almeida</div>
+              <div class="text-xs text-slate-500">Piscineiro</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="flex-1">
+        <!-- Header -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-semibold tracking-tight">Configurações</h1>
+            <div class="mt-1 text-sm text-slate-500">Checklist padrão, medições e templates</div>
+          </div>
+
+          <button class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">
+            Salvar alterações
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="mt-6 inline-flex rounded-xl border border-slate-200 bg-white p-1" data-tabs="settings">
+          <button data-tab="checklist" class="px-4 py-2 text-sm rounded-lg bg-blue-600 text-white">Checklist</button>
+          <button data-tab="medicoes" class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Medições</button>
+          <button data-tab="whatsapp" class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">WhatsApp</button>
+          <button data-tab="perfil" class="px-4 py-2 text-sm rounded-lg text-slate-600 hover:bg-slate-50">Perfil</button>
+        </div>
+
+        <!-- Checklist panel -->
+        <section data-panel="checklist" class="mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-sm text-slate-500">Checklist padrão</div>
+              <div class="text-lg font-semibold mt-1">Itens do atendimento</div>
+            </div>
+            <button class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">+ Novo item</button>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium">Limpeza borda</div>
+                <div class="text-sm text-slate-500">Ativo</div>
+              </div>
+              <button class="text-blue-700 text-sm hover:underline">Editar</button>
+            </div>
+            <div class="rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium">Aspiração</div>
+                <div class="text-sm text-slate-500">Ativo</div>
+              </div>
+              <button class="text-blue-700 text-sm hover:underline">Editar</button>
+            </div>
+            <div class="rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium">Skimmer</div>
+                <div class="text-sm text-slate-500">Ativo</div>
+              </div>
+              <button class="text-blue-700 text-sm hover:underline">Editar</button>
+            </div>
+            <div class="rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium">Retrolavagem</div>
+                <div class="text-sm text-slate-500">Ativo</div>
+              </div>
+              <button class="text-blue-700 text-sm hover:underline">Editar</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Medições panel -->
+        <section data-panel="medicoes" class="hidden mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-sm text-slate-500">Campos de medição</div>
+              <div class="text-lg font-semibold mt-1">Medições disponíveis</div>
+            </div>
+            <button class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">
+              + Adicionar campo
+            </button>
+          </div>
+
+          <div class="mt-4 space-y-3">
+            <div class="rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium">pH</div>
+                <div class="text-sm text-slate-500">Numérico</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Ativo</span>
+                <button class="text-blue-700 text-sm hover:underline">Editar</button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium">Cloro</div>
+                <div class="text-sm text-slate-500">Numérico</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Ativo</span>
+                <button class="text-blue-700 text-sm hover:underline">Editar</button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
+              <div>
+                <div class="font-medium">Alcalinidade</div>
+                <div class="text-sm text-slate-500">Numérico</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-3 py-1 text-xs font-medium border border-emerald-100">Ativo</span>
+                <button class="text-blue-700 text-sm hover:underline">Editar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+            Evolução futura: faixa ideal e alertas (fora do ideal).
+          </div>
+        </section>
+
+        <!-- WhatsApp panel -->
+        <section data-panel="whatsapp" class="hidden mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-sm text-slate-500">Template de mensagem</div>
+              <div class="text-lg font-semibold mt-1">Resumo para WhatsApp</div>
+            </div>
+            <button class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium hover:bg-slate-50">
+              Restaurar padrão
+            </button>
+          </div>
+
+          <textarea class="mt-4 w-full min-h-[260px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100">
+Olá, segue o resumo da manutenção da sua piscina:
+
+Serviços realizados:
+{{checklist}}
+
+Medições:
+{{measurements}}
+
+Observações:
+{{notes}}
+
+Qualquer dúvida estou à disposição.
+          </textarea>
+
+          <div class="mt-4 text-sm text-slate-500">
+            Variáveis disponíveis: <span class="font-medium text-slate-700">{{checklist}}</span>, <span class="font-medium text-slate-700">{{measurements}}</span>, <span class="font-medium text-slate-700">{{notes}}</span>
+          </div>
+        </section>
+
+        <!-- Perfil panel -->
+        <section data-panel="perfil" class="hidden mt-4 rounded-2xl bg-white border border-slate-200 shadow-sm p-6">
+          <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-6">
+              <label class="text-sm font-medium text-slate-700">Nome do negócio</label>
+              <input class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100"
+                value="AquaGest Piscinas" />
+            </div>
+
+            <div class="col-span-6">
+              <label class="text-sm font-medium text-slate-700">WhatsApp (principal)</label>
+              <input class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100"
+                value="(12) 99999-9999" />
+            </div>
+
+            <div class="col-span-12">
+              <label class="text-sm font-medium text-slate-700">Observações internas</label>
+              <textarea class="mt-2 w-full min-h-[140px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-blue-100"
+                placeholder="Ex: horário de atendimento, política de cobrança, etc."></textarea>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+            MVP: 1 usuário (piscineiro). Permissões e multi-usuário ficam para depois.
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</section>
+
+<script>
+
+  // init Produtos tabs
+  initTabs('[data-tabs="produtos"]');
+
+  // Modal Movimentar estoque
+  const moveModal = document.getElementById('moveModal');
+  const openMoveModal = document.getElementById('openMoveModal');
+  const closeMoveModal = document.getElementById('closeMoveModal');
+  const cancelMove = document.getElementById('cancelMove');
+
+  function openMove() { if (moveModal) moveModal.classList.remove('hidden'); }
+  function closeMove() { if (moveModal) moveModal.classList.add('hidden'); }
+
+  if (openMoveModal) openMoveModal.addEventListener('click', openMove);
+  if (closeMoveModal) closeMoveModal.addEventListener('click', closeMove);
+  if (cancelMove) cancelMove.addEventListener('click', closeMove);
+
+  if (moveModal) {
+    moveModal.addEventListener('click', (e) => {
+      if (e.target === moveModal) closeMove();
+    });
+  }
+
+  // ---------------------------
+  // Frame switcher
+  // ---------------------------
+  const buttons = document.querySelectorAll('[data-show]');
+  const frames = document.querySelectorAll('.frame');
+
+  function showFrame(id) {
+    frames.forEach(f => f.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  buttons.forEach(btn => btn.addEventListener('click', () => showFrame(btn.dataset.show)));
+
+  // ---------------------------
+  // WhatsApp modal (kept)
+  // ---------------------------
+  const modal = document.getElementById('whatsModal');
+  const openBtn = document.getElementById('openWhatsModal');
+  const closeBtn = document.getElementById('closeWhatsModal');
+  const okBtn = document.getElementById('okWhats');
+  const copyBtn = document.getElementById('copyWhats');
+  const toast = document.getElementById('copyToast');
+  const text = document.getElementById('whatsText');
+
+  function openModal() { if (modal) modal.classList.remove('hidden'); }
+  function closeModal() { if (modal) modal.classList.add('hidden'); if (toast) toast.classList.add('hidden'); }
+
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (okBtn) okBtn.addEventListener('click', closeModal);
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text.value);
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 1400);
+      } catch (e) {
+        alert('Não consegui copiar automaticamente. Selecione e copie manualmente.');
+      }
+    });
+  }
+
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  // ---------------------------
+  // Generic Tabs helper
+  // - container: [data-tabs="name"]
+  // - buttons: [data-tab="key"]
+  // - panels: [data-panel="key"]
+  // ---------------------------
+  function initTabs(containerSelector) {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+
+    const buttons = Array.from(container.querySelectorAll('[data-tab]'));
+    const section = container.closest('main') || document;
+    const panels = Array.from(section.querySelectorAll('[data-panel]'));
+
+    // Only panels that belong to this tab group:
+    // We'll filter by checking if the panel is after the container in DOM flow
+    // and within the same frame section.
+    const frame = container.closest('section');
+    const scopedPanels = panels.filter(p => frame && frame.contains(p));
+
+    function activate(key) {
+      // buttons styles
+      buttons.forEach(b => {
+        const active = b.dataset.tab === key;
+        b.classList.toggle('bg-blue-600', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('text-slate-600', !active);
+      });
+
+      // panels show/hide
+      scopedPanels.forEach(p => {
+        const show = p.dataset.panel === key;
+        p.classList.toggle('hidden', !show);
+      });
+    }
+
+    // initial = first button
+    if (buttons[0]) activate(buttons[0].dataset.tab);
+
+    buttons.forEach(b => b.addEventListener('click', () => activate(b.dataset.tab)));
+
+    return { activate };
+  }
+
+  // init Atendimento tabs
+  initTabs('[data-tabs="atendimento"]');
+
+  // init Agenda tabs (and hook calendar init when open)
+  const agendaTabs = initTabs('[data-tabs="agenda"]');
+
+  // ---------------------------
+  // Calendar (Agenda -> Calendário)
+  // ---------------------------
+  const calTitle = document.getElementById('calTitle');
+  const calGrid  = document.getElementById('calGrid');
+  const dayTitle = document.getElementById('dayTitle');
+  const dayList  = document.getElementById('dayList');
+  const calPrev  = document.getElementById('calPrev');
+  const calNext  = document.getElementById('calNext');
+  const calToday = document.getElementById('calToday');
+
+  // Mock data (troque depois por API)
+  // key: YYYY-MM-DD -> jobs[]
+  const jobsByDate = {
+    "2026-03-02": [
+      { client: "Carlos Silva", place: "Casa Praia • Piscina 1", status: "Em andamento" },
+      { client: "Ana Souza", place: "Chácara Oliveira • Piscina 1", status: "Atrasada" }
+    ],
+    "2026-03-03": [
+      { client: "Eduardo Lima", place: "Sítio Horizonte • Piscina 2", status: "Agendada" }
+    ],
+    "2026-03-10": [
+      { client: "Condomínio do Lago", place: "Piscina 1", status: "Agendada" },
+      { client: "Paula Mendes", place: "Casa Centro • Piscina 1", status: "Agendada" }
+    ]
+  };
+
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function ymd(d){
+    return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+  }
+
+  const monthNames = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+
+  let viewDate = new Date(2026, 2, 1); // Março 2026 (0=Jan)
+  let selectedDate = new Date(2026, 2, 2);
+
+  function statusChip(status){
+    const base = "inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border";
+    if (status === "Em andamento") return `<span class="${base} bg-emerald-50 text-emerald-700 border-emerald-100">${status}</span>`;
+    if (status === "Atrasada") return `<span class="${base} bg-rose-50 text-rose-700 border-rose-100">${status}</span>`;
+    return `<span class="${base} bg-blue-50 text-blue-700 border-blue-100">${status}</span>`;
+  }
+
+  function renderDayPanel(date){
+    if (!dayTitle || !dayList) return;
+
+    const dd = pad2(date.getDate());
+    const mm = monthNames[date.getMonth()].slice(0,3);
+    dayTitle.textContent = `${dd} ${mm} ${date.getFullYear()}`;
+
+    const key = ymd(date);
+    const jobs = jobsByDate[key] || [];
+
+    if (jobs.length === 0) {
+      dayList.innerHTML = `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
+          Você está em dia ✅<div class="mt-1 text-xs text-slate-500">Sem trabalhos nesse dia.</div>
+        </div>
+      `;
+      return;
+    }
+
+    dayList.innerHTML = jobs.map(j => `
+      <div class="rounded-2xl border border-slate-200 p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="font-semibold">${j.client}</div>
+            <div class="text-sm text-slate-500 mt-1">${j.place}</div>
+          </div>
+          ${statusChip(j.status)}
+        </div>
+        <div class="mt-3 flex gap-2">
+          <button class="flex-1 rounded-xl bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">Iniciar</button>
+          <button class="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">Detalhes</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderCalendar(){
+    if (!calTitle || !calGrid) return;
+
+    calTitle.textContent = `${monthNames[viewDate.getMonth()]} ${viewDate.getFullYear()}`;
+
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+
+    const first = new Date(year, month, 1);
+    const last = new Date(year, month + 1, 0);
+
+    // Start grid on Sunday of the first week
+    const start = new Date(first);
+    start.setDate(first.getDate() - first.getDay());
+
+    // End grid on Saturday of the last week
+    const end = new Date(last);
+    end.setDate(last.getDate() + (6 - last.getDay()));
+
+    // Build days
+    const days = [];
+    const cur = new Date(start);
+    while (cur <= end) {
+      days.push(new Date(cur));
+      cur.setDate(cur.getDate() + 1);
+    }
+
+    const selKey = ymd(selectedDate);
+
+    calGrid.innerHTML = days.map(d => {
+      const isCurrentMonth = d.getMonth() === month;
+      const key = ymd(d);
+      const jobCount = (jobsByDate[key] || []).length;
+
+      const isSelected = key === selKey;
+
+      const base = "rounded-2xl border p-3 text-left hover:bg-slate-50 cursor-pointer";
+      const border = isSelected ? "border-blue-300 ring-4 ring-blue-100" : "border-slate-200";
+      const bg = isSelected ? "bg-blue-50" : "bg-white";
+      const dim = isCurrentMonth ? "" : "opacity-40";
+
+      const dots = jobCount === 0 ? "" : `
+        <div class="mt-2 flex gap-1">
+          ${Array.from({length: Math.min(jobCount, 3)}).map(() => `<span class="h-2 w-2 rounded-full bg-blue-600"></span>`).join('')}
+          ${jobCount > 3 ? `<span class="text-xs text-slate-500 ml-1">+${jobCount-3}</span>` : ""}
+        </div>
+      `;
+
+      return `
+        <button class="${base} ${border} ${bg} ${dim}" data-cal-day="${key}">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-semibold">${d.getDate()}</div>
+            ${jobCount ? `<div class="text-xs text-slate-500">${jobCount}</div>` : `<div class="text-xs text-slate-400"> </div>`}
+          </div>
+          ${dots}
+        </button>
+      `;
+    }).join('');
+
+    // Bind day clicks
+    calGrid.querySelectorAll('[data-cal-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [y,m,da] = btn.dataset.calDay.split('-').map(Number);
+        selectedDate = new Date(y, m-1, da);
+        renderCalendar();
+        renderDayPanel(selectedDate);
+      });
+    });
+
+    renderDayPanel(selectedDate);
+  }
+
+  // Calendar nav buttons
+  if (calPrev) calPrev.addEventListener('click', () => {
+    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+    renderCalendar();
+  });
+  if (calNext) calNext.addEventListener('click', () => {
+    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+    renderCalendar();
+  });
+  if (calToday) calToday.addEventListener('click', () => {
+    const today = new Date();
+    viewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+    selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    renderCalendar();
+  });
+
+  // Render once (won't show until you open Agenda->Calendário, but stays ready)
+  renderCalendar();
+
+  // ---------------------------
+// Vendas: Modal + Itens + Total
+// ---------------------------
+const saleModal = document.getElementById('saleModal');
+const openSaleModal = document.getElementById('openSaleModal');
+const closeSaleModal = document.getElementById('closeSaleModal');
+const cancelSale = document.getElementById('cancelSale');
+const addSaleItem = document.getElementById('addSaleItem');
+const saleItems = document.getElementById('saleItems');
+const saleTotal = document.getElementById('saleTotal');
+
+// preços mock (ideal: puxar do backend)
+const productPrices = {
+  "Cloro granulado": 38.90,
+  "Algicida manutenção": 29.90,
+  "Barrilha leve": 24.90
+};
+
+function moneyBR(v) {
+  return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function openSale() { if (saleModal) saleModal.classList.remove('hidden'); }
+function closeSale() { if (saleModal) saleModal.classList.add('hidden'); }
+
+if (openSaleModal) openSaleModal.addEventListener('click', () => {
+  openSale();
+  // cria 1 item padrão se estiver vazio
+  if (saleItems && saleItems.children.length === 0) addRow();
+  recalcTotal();
+});
+
+if (closeSaleModal) closeSaleModal.addEventListener('click', closeSale);
+if (cancelSale) cancelSale.addEventListener('click', closeSale);
+
+if (saleModal) {
+  saleModal.addEventListener('click', (e) => {
+    if (e.target === saleModal) closeSale();
+  });
+}
+
+function addRow() {
+  if (!saleItems) return;
+
+  const row = document.createElement('div');
+  row.className = "grid grid-cols-12 gap-3 px-4 py-3 bg-white items-center";
+  row.innerHTML = `
+    <div class="col-span-5">
+      <select data-product class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-4 focus:ring-blue-100">
+        <option>Cloro granulado</option>
+        <option>Algicida manutenção</option>
+        <option>Barrilha leve</option>
+      </select>
+    </div>
+    <div class="col-span-2">
+      <input data-qty type="number" min="1" value="1"
+        class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-4 focus:ring-blue-100"/>
+    </div>
+    <div class="col-span-2">
+      <input data-price type="number" step="0.01"
+        class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-4 focus:ring-blue-100"/>
+    </div>
+    <div class="col-span-2 text-sm font-semibold" data-subtotal>R$ 0,00</div>
+    <div class="col-span-1 text-right">
+      <button data-remove class="rounded-xl border border-slate-200 bg-white px-2 py-2 text-sm hover:bg-slate-50">✕</button>
+    </div>
+  `;
+
+  saleItems.appendChild(row);
+
+  const productEl = row.querySelector('[data-product]');
+  const qtyEl = row.querySelector('[data-qty]');
+  const priceEl = row.querySelector('[data-price]');
+  const removeEl = row.querySelector('[data-remove]');
+
+  // set default price
+  priceEl.value = productPrices[productEl.value]?.toFixed(2) ?? "0.00";
+
+  function onChange() {
+    // if product changes, update price (MVP behavior)
+    priceEl.value = productPrices[productEl.value]?.toFixed(2) ?? priceEl.value;
+    recalcTotal();
+  }
+
+  productEl.addEventListener('change', onChange);
+  qtyEl.addEventListener('input', recalcTotal);
+  priceEl.addEventListener('input', recalcTotal);
+
+  removeEl.addEventListener('click', () => {
+    row.remove();
+    if (saleItems.children.length === 0) addRow();
+    recalcTotal();
+  });
+
+  recalcTotal();
+}
+
+function recalcTotal() {
+  if (!saleItems || !saleTotal) return;
+
+  let total = 0;
+
+  saleItems.querySelectorAll(':scope > div').forEach(row => {
+    const qty = parseFloat(row.querySelector('[data-qty]')?.value || "0");
+    const price = parseFloat(row.querySelector('[data-price]')?.value || "0");
+    const subtotal = qty * price;
+    row.querySelector('[data-subtotal]').textContent = moneyBR(subtotal);
+    total += subtotal;
+  });
+
+  saleTotal.textContent = moneyBR(total);
+}
+
+if (addSaleItem) addSaleItem.addEventListener('click', addRow);
+
+
+</script>
+</body>
+</html>
